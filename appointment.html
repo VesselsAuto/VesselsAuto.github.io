@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book an Appointment | Vessels Automotive</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            color: #222;
+            margin: 0;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 8px;
+            box-shadow: 0 2px 12px #00000015;
+        }
+
+        h1, .subtitle {
+            text-align: center;
+        }
+
+        h1 {
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-top: 18px;
+            margin-bottom: 6px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font: inherit;
+        }
+
+        button {
+            width: 100%;
+            background: #141414;
+            color: white;
+            padding: 16px;
+            border: none;
+            border-radius: 5px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 25px;
+        }
+
+        button:hover {
+            background: #444;
+        }
+
+        .notice {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .back {
+            color: #333;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <a href="index.html" class="back">
+        &larr; Back to Home
+    </a>
+
+    <h1>Request an Appointment</h1>
+
+    <p class="subtitle">
+        Vessels Automotive LLC<br>
+        Honest Work at an Honest Price
+    </p>
+
+    <form action="https://formspree.io/f/https://formspree.io/f/xljnvnzq"
+          method="POST">
+
+        <h2>Contact Information</h2>
+
+        <label>Full Name *</label>
+        <input type="text" name="name" required>
+
+        <label>Email Address *</label>
+        <input type="email" name="email" required>
+
+        <label>Phone Number</label>
+        <input type="tel" name="phone">
+
+        <label>Service Location *</label>
+        <input type="text" name="address"
+               placeholder="Street address, city, ZIP code"
+               required>
+
+        <h2>Vehicle Information</h2>
+
+        <label>Vehicle Year *</label>
+        <input type="number" name="year" required>
+
+        <label>Vehicle Make *</label>
+        <input type="text" name="make" required>
+
+        <label>Vehicle Model *</label>
+        <input type="text" name="model" required>
+
+        <label>Engine Size</label>
+        <input type="text" name="engine"
+               placeholder="Example: 3.5L V6">
+
+        <label>Vehicle Mileage</label>
+        <input type="number" name="mileage">
+
+        <h2>Service Information</h2>
+
+        <label>Service Requested *</label>
+        <select name="service" required>
+            <option value="">Select a service</option>
+            <option>Diagnostics</option>
+            <option>Oil and Filter Change</option>
+            <option>Brake Repair</option>
+            <option>Battery Replacement</option>
+            <option>Starter or Alternator</option>
+            <option>Heating and Air Conditioning</option>
+            <option>Cooling System Repair</option>
+            <option>Steering and Suspension</option>
+            <option>Spark Plug Replacement</option>
+            <option>Other Repair or Maintenance</option>
+        </select>
+
+        <label>Preferred Appointment Date</label>
+        <input type="date" name="preferred_date">
+
+        <label>Preferred Time</label>
+        <select name="preferred_time">
+            <option>No Preference</option>
+            <option>Morning</option>
+            <option>Afternoon</option>
+            <option>Evening</option>
+        </select>
+
+        <label>Description of Issue or Requested Service *</label>
+        <textarea name="description" rows="6"
+                  placeholder="Describe any symptoms, noises, warning lights, or requested repairs."
+                  required></textarea>
+
+        <button type="submit">
+            Submit Appointment Request
+        </button>
+
+        <p class="notice">
+            Submitting this form does not guarantee an
+            appointment or authorize repairs. Vessels
+            Automotive will contact you to confirm
+            availability, pricing, and service details.
+        </p>
+
+    </form>
+</div>
+</body>
+</html>
+</div>
+</body>
+</html>
