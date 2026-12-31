@@ -5723,3 +5723,57 @@ p:empty{ display:none; }
     line-height: 1.5 !important;
   }
 }
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin: 30px auto;
+    padding: 0 15px;
+    box-sizing: border-box;
+}
+
+.hero-buttons .btn-appointment {
+    display: inline-block;
+    width: 100%;
+    max-width: 350px;
+    padding: 16px 24px;
+    background-color: #1b5b70;
+    color: #ffffff !important;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    border: none;
+    border-radius: 6px;
+    box-sizing: border-box;
+    line-height: 1.5;
+    height: auto;
+    white-space: normal;
+    transition: background-color 0.2s ease;
+}
+
+.hero-buttons .btn-appointment:hover {
+    background-color: #134454;
+    color: #ffffff !important;
+}
+
+/* Mobile portrait */
+@media screen and (max-width: 480px) {
+    .hero-buttons {
+        margin: 20px auto;
+    }
+
+    .hero-buttons .btn-appointment {
+        font-size: 16px;
+        padding: 14px 18px;
+    }
+}
+
+/* Mobile landscape */
+@media screen and (max-height: 500px)
+    and (orientation: landscape) {
+    .hero-buttons {
+        margin: 20px auto;
+    }
+}
