@@ -75,16 +75,558 @@
 
      
 
-      <div class="calendar-container">
-        <iframe
-          src="https://logan6r33.setmore.com"
-          style="border:0"
-          width="100%"
-          height="600"
-          frameborder="0"
-          scrolling="no">
-        </iframe>
-      </div>
+     
+<!-- Vessels Automotive Availability Calendar -->
+
+<style>
+#va-availability {
+    --navy: #19354e;
+    --green: #e1f0e5;
+    --yellow: #fff0c7;
+    --red: #f9dddd;
+    --neutral: #f1f3f5;
+    max-width: 840px;
+    margin: 28px auto;
+    padding: clamp(14px, 3vw, 28px);
+    background: #fff;
+    color: #233344;
+    border: 1px solid #dce3e9;
+    border-radius: 16px;
+    box-shadow: 0 4px 18px #19354e0d;
+    font: inherit;
+    box-sizing: border-box;
+}
+
+#va-availability * {
+    box-sizing: border-box;
+}
+
+#va-availability h2 {
+    font-size: clamp(21px, 4vw, 26px);
+    margin: 0;
+    text-align: left;
+    line-height: 1.25;
+    color: var(--navy);
+}
+
+#va-availability p {
+    margin: 8px 0 16px;
+    line-height: 1.5;
+    color: #586674;
+    font-size: 14px;
+}
+
+#va-availability .va-month {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 18px 0 12px;
+}
+
+#va-availability .va-month strong {
+    font-size: clamp(17px, 3vw, 21px);
+}
+
+#va-availability .va-controls {
+    display: flex;
+    gap: 8px;
+}
+
+#va-availability button {
+    font: inherit;
+    color: var(--navy);
+    background: #fff;
+    border: 1px solid #cdd7df;
+    border-radius: 8px;
+    width: 42px;
+    height: 42px;
+    cursor: pointer;
+    font-size: 25px;
+    line-height: 1;
+    padding: 0;
+}
+
+#va-availability button:focus-visible {
+    outline: 3px solid #426b94;
+    outline-offset: 2px;
+}
+
+#va-availability button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+#va-availability .va-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: clamp(3px, 1vw, 7px);
+}
+
+#va-availability .va-weekday {
+    text-align: center;
+    font-size: clamp(10px, 2.5vw, 13px);
+    font-weight: 600;
+    color: #687583;
+    padding: 7px 0;
+}
+
+#va-availability .va-day {
+    min-height: clamp(36px, 6vw, 58px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    font-size: clamp(13px, 3vw, 17px);
+    font-weight: 600;
+    background: var(--neutral);
+    color: #46525e;
+}
+
+#va-availability .va-day[data-state="available"],
+#va-availability .va-dot[data-state="available"] {
+    background: var(--green);
+    color: #1c5732;
+}
+
+#va-availability .va-day[data-state="limited"],
+#va-availability .va-dot[data-state="limited"] {
+    background: var(--yellow);
+    color: #735000;
+}
+
+#va-availability .va-day[data-state="unavailable"],
+#va-availability .va-dot[data-state="unavailable"] {
+    background: var(--red);
+    color: #852d2d;
+}
+
+#va-availability .va-day[data-state="past"] {
+    opacity: .48;
+}
+
+#va-availability .va-day[data-today="true"] {
+    box-shadow: inset 0 0 0 2px var(--navy);
+}
+
+#va-availability .va-legend {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    margin: 20px 0 10px;
+    font-size: 12px;
+    color: #46525e;
+}
+
+#va-availability .va-legend span {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+}
+
+#va-availability .va-dot {
+    display: inline-block;
+    width: 13px;
+    height: 13px;
+    background: var(--neutral);
+    border-radius: 3px;
+    border: 1px solid #00000012;
+}
+
+#va-availability .va-notice {
+    text-align: center;
+    min-height: 2em;
+    font-size: 13px;
+    margin: 10px 0 20px;
+}
+
+#va-availability .va-services {
+    border-top: 1px solid #dce3e9;
+    padding-top: 20px;
+}
+
+#va-availability .va-services h3 {
+    margin: 0 0 6px;
+    font-size: 18px;
+    color: var(--navy);
+}
+
+#va-availability .va-service {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 0;
+    border-bottom: 1px solid #ecf0f3;
+    font-size: 14px;
+}
+
+#va-availability .va-service:last-child {
+    border-bottom: 0;
+}
+
+#va-availability .va-duration {
+    white-space: nowrap;
+    color: #586674;
+    text-align: right;
+}
+</style>
+
+<section id="va-availability" aria-labelledby="va-title">
+
+    <h2 id="va-title">Appointment Availability</h2>
+
+    <p>
+        View estimated availability. Calendar synchronization
+        may be delayed. Use the Book Mobile Appointment Now
+        button above for exact availability.
+    </p>
+
+    <div class="va-month">
+
+        <strong id="va-month-title"
+                aria-live="polite"></strong>
+
+        <div class="va-controls">
+            <button type="button"
+                    id="va-prev"
+                    aria-label="Previous month">
+                &#8249;
+            </button>
+
+            <button type="button"
+                    id="va-next"
+                    aria-label="Next month">
+                &#8250;
+            </button>
+        </div>
+
+    </div>
+
+    <div class="va-grid"
+         id="va-calendar"
+         aria-label="Availability by date">
+    </div>
+
+    <div class="va-legend">
+
+        <span>
+            <i class="va-dot" data-state="available"></i>
+            Available (2+ hours estimated)
+        </span>
+
+        <span>
+            <i class="va-dot" data-state="limited"></i>
+            Limited availability
+        </span>
+
+        <span>
+            <i class="va-dot" data-state="unavailable"></i>
+            Unavailable
+        </span>
+
+        <span>
+            <i class="va-dot"></i>
+            Not confirmed
+        </span>
+
+    </div>
+
+    <p class="va-notice"
+       id="va-notice"
+       role="status">
+    </p>
+
+    <div class="va-services">
+
+        <h3>Estimated Service Durations</h3>
+
+        <p>
+            Estimates vary based on vehicle and repair
+            complexity. Exact appointment options are
+            shown during booking.
+        </p>
+
+        <div class="va-service">
+            <span>Oil and filter change</span>
+            <span class="va-duration">1 hour</span>
+        </div>
+
+        <div class="va-service">
+            <span>Diagnostic inspection</span>
+            <span class="va-duration">1 hour</span>
+        </div>
+
+        <div class="va-service">
+            <span>Brake repair</span>
+            <span class="va-duration">2 hours</span>
+        </div>
+
+        <div class="va-service">
+            <span>Battery replacement</span>
+            <span class="va-duration">30 minutes</span>
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+(() => {
+
+    const availabilityEndpoint =
+        "https://script.google.com/macros/s/AKfycbxq2VP9tDtg09w3sZdMzJmfZQWJ61u_5Mk2HImxRBWNbI3yDDZeYjF-dAGIU1nLRH4m/exec";
+
+    const calendar =
+        document.getElementById("va-calendar");
+
+    const heading =
+        document.getElementById("va-month-title");
+
+    const notice =
+        document.getElementById("va-notice");
+
+    const previous =
+        document.getElementById("va-prev");
+
+    const next =
+        document.getElementById("va-next");
+
+    const todayParts = new Intl.DateTimeFormat("en-US", {
+        timeZone: "America/Chicago",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+    }).formatToParts(new Date());
+
+    const part = name =>
+        Number(todayParts.find(p => p.type === name).value);
+
+    const start = new Date(
+        part("year"),
+        part("month") - 1,
+        1
+    );
+
+    const last = new Date(
+        start.getFullYear(),
+        start.getMonth() + 3,
+        1
+    );
+
+    let month = new Date(start);
+    let request = 0;
+
+    const labels = {
+        available: "2+ hours estimated",
+        limited: "Under 2 hours estimated",
+        unavailable: "No suitable window estimated",
+        unknown: "Availability not confirmed",
+        past: "Past date"
+    };
+
+    const dateKey = (y, m, d) =>
+        [
+            y,
+            String(m + 1).padStart(2, "0"),
+            String(d).padStart(2, "0")
+        ].join("-");
+
+    const today = dateKey(
+        part("year"),
+        part("month") - 1,
+        part("day")
+    );
+
+    function draw(days = {}) {
+
+        const y = month.getFullYear();
+        const m = month.getMonth();
+
+        heading.textContent = month.toLocaleDateString(
+            "en-US",
+            {
+                month: "long",
+                year: "numeric"
+            }
+        );
+
+        previous.disabled =
+            month.getTime() <= start.getTime();
+
+        next.disabled =
+            month.getTime() >= last.getTime();
+
+        calendar.replaceChildren();
+
+        for (const weekday of [
+            "Sun", "Mon", "Tue", "Wed",
+            "Thu", "Fri", "Sat"
+        ]) {
+
+            const el = document.createElement("div");
+            el.className = "va-weekday";
+            el.textContent = weekday;
+
+            calendar.append(el);
+        }
+
+        for (let i = 0; i < month.getDay(); i++) {
+            calendar.append(
+                document.createElement("div")
+            );
+        }
+
+        const count =
+            new Date(y, m + 1, 0).getDate();
+
+        for (let d = 1; d <= count; d++) {
+
+            const key = dateKey(y, m, d);
+
+            let state = key < today
+                ? "past"
+                : (
+                    Object.hasOwn(labels, days[key])
+                    ? days[key]
+                    : "unknown"
+                );
+
+            if (
+                state !== "past" &&
+                ![
+                    "available",
+                    "limited",
+                    "unavailable"
+                ].includes(state)
+            ) {
+                state = "unknown";
+            }
+
+            const cell =
+                document.createElement("div");
+
+            cell.className = "va-day";
+            cell.dataset.state = state;
+
+            if (key === today) {
+                cell.dataset.today = "true";
+            }
+
+            cell.textContent = d;
+            cell.title = labels[state];
+
+            cell.setAttribute(
+                "aria-label",
+                key + ": " + labels[state]
+            );
+
+            calendar.append(cell);
+        }
+    }
+
+    async function refresh() {
+
+        const current = ++request;
+
+        draw();
+
+        notice.textContent =
+            "Checking available dates...";
+
+        try {
+
+            const url = new URL(
+                availabilityEndpoint,
+                location.href
+            );
+
+            url.searchParams.set(
+                "month",
+                dateKey(
+                    month.getFullYear(),
+                    month.getMonth(),
+                    1
+                ).slice(0, 7)
+            );
+
+            const response = await fetch(url, {
+                cache: "no-store"
+            });
+
+            if (!response.ok) {
+                throw new Error(
+                    "Availability could not be retrieved"
+                );
+            }
+
+            const result = await response.json();
+
+            if (
+                result.error ||
+                !result.days ||
+                typeof result.days !== "object" ||
+                Array.isArray(result.days)
+            ) {
+                throw new Error("Invalid response");
+            }
+
+            if (current !== request) return;
+
+            draw(result.days);
+
+            notice.textContent =
+                "Estimated from a synced calendar, " +
+                "which may be delayed by 24 hours or longer. " +
+                "Confirm exact availability through " +
+                "the booking button.";
+
+        } catch (error) {
+
+            if (current !== request) return;
+
+            draw();
+
+            notice.textContent =
+                "Availability could not be refreshed. " +
+                "Please check available times through " +
+                "the booking button.";
+        }
+    }
+
+    previous.addEventListener("click", () => {
+
+        month = new Date(
+            month.getFullYear(),
+            month.getMonth() - 1,
+            1
+        );
+
+        refresh();
+    });
+
+    next.addEventListener("click", () => {
+
+        month = new Date(
+            month.getFullYear(),
+            month.getMonth() + 1,
+            1
+        );
+
+        refresh();
+    });
+
+    refresh();
+
+    // Refresh availability every 60 seconds.
+    setInterval(refresh, 60000);
+
+})();
+</script>
+
+
+		
     </header>
   </article>
 
