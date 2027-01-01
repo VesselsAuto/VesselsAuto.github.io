@@ -6126,3 +6126,29 @@ section.section-white.va-repairs-background {
         padding: 20px;
     }
 }
+/* Consistent website section background */
+
+:root {
+    --site-background: #EDF2F3;
+}
+
+main,
+#main,
+#main > section,
+#main > article,
+#main > header,
+.section-white,
+.section-inner,
+.why-section,
+.va-repairs-background {
+    background-color: var(--site-background) !important;
+}
+
+/* Keep individual content cards white */
+
+#va-availability,
+.trust-card,
+.va-repair-card,
+.va-expect-card {
+    background-color: #FFFFFF !important;
+}
