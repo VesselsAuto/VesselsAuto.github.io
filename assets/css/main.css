@@ -13,8 +13,7 @@ pre, a, abbr, acronym, address, big, cite,
 code, del, dfn, em, img, ins, kbd, q, s, samp,
 small, strike, strong, sub, sup, tt, var, b,
 u, i, center, dl, dt, dd, ol, ul, li, fieldset,
-form, label, legend, table, caption, tbody,
-tfoot, thead, tr, th, td, article, aside,
+form, label, legend, table, caption, tbody, tfoot, thead, tr, th, td, article, aside,
 canvas, details, embed, figure, figcaption,
 footer, header, hgroup, menu, nav, output, ruby,
 section, summary, time, mark, audio, video {
@@ -5788,4 +5787,191 @@ p:empty{ display:none; }
     font-size: 23px;
     font-weight: 700;
     box-sizing: border-box;
+}
+/* Vessels Automotive - Services Section */
+
+#va-repairs {
+    background: #EDF2F3;
+    padding: clamp(18px, 5vw, 55px);
+    width: 100%;
+    max-width: 1250px;
+    margin: 0 auto;
+    box-sizing: border-box;
+    border-radius: 12px;
+    grid-column: 1 / -1;
+    flex: 1 1 100%;
+    min-width: 0;
+}
+
+#va-repairs * {
+    box-sizing: border-box;
+}
+
+#va-repairs .va-repairs-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 30px;
+    align-items: start;
+}
+
+#va-repairs .va-repairs-title {
+    color: #19354E;
+    font-size: clamp(24px, 3.5vw, 42px) !important;
+    letter-spacing: 2px;
+    line-height: 1.2;
+    text-align: center;
+    margin: 0 0 25px;
+}
+
+#va-repairs .va-repair-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit, minmax(min(100%, 210px), 1fr)
+    );
+    gap: 16px;
+}
+
+#va-repairs .va-repair-card {
+    background: #FFFFFF;
+    border: 1px solid #D6DFE3;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 3px 8px rgba(25, 53, 78, 0.05);
+    min-width: 0;
+    transition: box-shadow 0.2s ease;
+}
+
+#va-repairs .va-repair-card:hover {
+    box-shadow: 0 5px 15px rgba(25, 53, 78, 0.12);
+}
+
+#va-repairs .va-repair-card h3 {
+    font-size: 17px !important;
+    color: #19354E;
+    line-height: 1.4;
+    margin: 0 0 14px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #DCE6E9;
+    text-align: left;
+    letter-spacing: 0.3px;
+}
+
+#va-repairs .va-service-icon {
+    display: block;
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+
+#va-repairs .va-repair-card ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+#va-repairs .va-repair-card li {
+    display: flex;
+    align-items: baseline;
+    gap: 9px;
+    padding: 6px 0;
+    color: #374650;
+    font-size: 15px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+#va-repairs .va-repair-card li::before {
+    content: "✓";
+    color: #195A70;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+#va-repairs .va-expect-card {
+    background: #FFFFFF;
+    border: 1px solid #D6DFE3;
+    border-radius: 12px;
+    padding: 25px;
+    min-width: 0;
+}
+
+#va-repairs .va-expect-card h3 {
+    color: #19354E;
+    font-size: 21px !important;
+    margin: 0 0 20px;
+    text-align: left;
+}
+
+#va-repairs .va-expect-item {
+    padding-bottom: 16px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid #EDF2F3;
+}
+
+#va-repairs .va-expect-item strong {
+    display: block;
+    color: #19354E;
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+
+#va-repairs .va-expect-item p {
+    color: #586674;
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+#va-repairs .va-request-button {
+    display: block;
+    width: 100%;
+    background: #195A70;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 6px;
+    text-align: center;
+    text-decoration: none;
+    padding: 20px 12px;
+    font-size: 20px;
+    font-weight: bold;
+    line-height: 1.4;
+}
+
+#va-repairs .va-request-button:hover {
+    background: #19354E;
+}
+
+/* Tablet and smaller screens */
+
+@media (max-width: 950px) {
+    #va-repairs .va-repairs-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+    }
+}
+
+/* Phone portrait mode */
+
+@media (max-width: 600px) {
+    #va-repairs {
+        padding: 16px;
+        border-radius: 8px;
+    }
+
+    #va-repairs .va-repair-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    #va-repairs .va-repair-card {
+        padding: 18px;
+    }
+
+    #va-repairs .va-expect-card {
+        padding: 18px;
+    }
+
+    #va-repairs .va-request-button {
+        font-size: 18px;
+        padding: 18px 10px;
+    }
 }
