@@ -6167,3 +6167,34 @@ main,
         font-size: 14px;
     }
 }
+/* Expanded desktop calendar */
+
+@media (min-width: 1024px) {
+
+    #va-availability {
+        max-width: 1200px;
+        width: 100%;
+        padding: 35px;
+    }
+
+    #va-availability .va-day {
+        min-height: 75px;
+        font-size: 20px;
+    }
+
+    #va-availability .va-weekday {
+        font-size: 16px;
+    }
+
+    #va-availability .va-grid {
+        gap: 10px;
+    }
+
+    #va-availability .va-month strong {
+        font-size: 26px;
+    }
+
+    #va-availability .va-legend {
+        font-size: 15px;
+    }
+}
