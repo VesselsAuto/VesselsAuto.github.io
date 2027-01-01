@@ -5777,3 +5777,15 @@ p:empty{ display:none; }
         margin: 20px auto;
     }
 }
+.hero-buttons .btn-appointment {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 450px;
+    max-width: 100%;
+    min-height: 75px;
+    padding: 20px 30px;
+    font-size: 23px;
+    font-weight: 700;
+    box-sizing: border-box;
+}
