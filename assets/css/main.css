@@ -6198,3 +6198,110 @@ main,
         font-size: 15px;
     }
 }
+/* Why Choose Vessels Automotive */
+
+#va-why {
+    background-color: #EDF2F3 !important;
+    width: 100%;
+    min-height: 0 !important;
+    height: auto !important;
+    padding: clamp(30px, 5vw, 75px)
+             clamp(15px, 4vw, 60px) !important;
+    box-sizing: border-box;
+}
+
+#va-why .va-why-inner {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+#va-why .va-why-title {
+    font-size: clamp(28px, 4vw, 58px) !important;
+    font-weight: 800;
+    letter-spacing: 3px;
+    line-height: 1.25;
+    color: #19354E;
+    text-align: center;
+    margin: 0 auto 40px;
+    text-transform: uppercase;
+}
+
+#va-why .va-why-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+#va-why .va-why-card {
+    background-color: #FFFFFF;
+    border: 1px solid #D6DFE3;
+    border-radius: 12px;
+    padding: 28px;
+    min-width: 0;
+    box-sizing: border-box;
+    box-shadow: 0 3px 10px rgba(25, 53, 78, 0.06);
+}
+
+#va-why .va-why-card h3 {
+    color: #19354E;
+    font-size: 20px !important;
+    font-weight: 800;
+    text-align: left;
+    letter-spacing: 0.8px;
+    line-height: 1.4;
+    padding-bottom: 12px;
+    margin: 0 0 12px;
+    border-bottom: 2px solid #DCE6E9;
+}
+
+#va-why .va-why-card p {
+    color: #586674;
+    font-size: 17px;
+    line-height: 1.6;
+    text-align: left;
+    margin: 0;
+}
+
+/* Tablet and smaller desktop screens */
+
+@media (max-width: 1000px) {
+
+    #va-why .va-why-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+/* Mobile portrait mode */
+
+@media (max-width: 600px) {
+
+    #va-why {
+        padding: 30px 15px !important;
+    }
+
+    #va-why .va-why-title {
+        font-size: 28px !important;
+        letter-spacing: 1px;
+        margin-bottom: 25px;
+    }
+
+    #va-why .va-why-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    #va-why .va-why-card {
+        padding: 22px;
+    }
+
+    #va-why .va-why-card h3 {
+        font-size: 18px !important;
+    }
+
+    #va-why .va-why-card p {
+        font-size: 16px;
+    }
+
+}
