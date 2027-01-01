@@ -6152,3 +6152,18 @@ main,
 .va-expect-card {
     background-color: #FFFFFF !important;
 }
+.booking-instructions {
+    text-align: center;
+    font-size: 16px;
+    color: #586674;
+    line-height: 1.5;
+    max-width: 500px;
+    margin: 12px auto 30px;
+    padding: 0 15px;
+}
+
+@media (max-width: 600px) {
+    .booking-instructions {
+        font-size: 14px;
+    }
+}
