@@ -5975,3 +5975,14 @@ p:empty{ display:none; }
         padding: 18px 10px;
     }
 }
+.section-white.va-repairs-background {
+    background-color: #EDF2F3;
+}
+
+.va-repairs-background > .section-inner {
+    width: 100%;
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 0;
+    box-sizing: border-box;
+}
