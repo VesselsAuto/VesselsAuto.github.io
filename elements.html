@@ -1,1 +1,588 @@
 
+<!DOCTYPE HTML>
+<html lang="en">
+
+<head>
+
+    <title>About Me | Vessels Automotive LLC</title>
+
+    <meta charset="utf-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Meet Logan Vessels, owner of Vessels Automotive LLC, providing mobile automotive repair in Anoka County and surrounding areas.">
+
+    <link rel="stylesheet" href="assets/css/main.css">
+
+    <noscript>
+        <link rel="stylesheet" href="assets/css/noscript.css">
+    </noscript>
+
+    <style>
+
+        /* About Me page styling */
+
+        #main.va-about-main {
+            background: #EDF2F3 !important;
+        }
+
+        #main #va-about {
+            width: 100%;
+            background: #EDF2F3 !important;
+            padding: clamp(30px, 5vw, 75px)
+                     clamp(15px, 5vw, 70px);
+            box-sizing: border-box;
+        }
+
+        #va-about * {
+            box-sizing: border-box;
+        }
+
+        #va-about .va-about-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Main heading */
+
+        #va-about .va-about-title {
+            font-size: clamp(30px, 4.5vw, 60px) !important;
+            color: #19354E;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            line-height: 1.2;
+            text-align: center;
+            margin: 0 0 12px;
+        }
+
+        #va-about .va-about-subtitle {
+            font-size: 19px;
+            line-height: 1.5;
+            color: #586674;
+            text-align: center;
+            margin: 0 0 40px;
+        }
+
+        /* Owner picture and biography */
+
+        #va-about .va-about-profile {
+            display: grid;
+            grid-template-columns:
+                minmax(0, 0.85fr) minmax(0, 1.15fr);
+            gap: clamp(24px, 4vw, 55px);
+            align-items: center;
+        }
+
+        #va-about .va-about-photo {
+            margin: 0 auto;
+            width: 100%;
+            max-width: 460px;
+            aspect-ratio: 4 / 5;
+            overflow: hidden;
+            background: #DCE4E7;
+            border: 1px solid #D6DFE3;
+            border-radius: 12px;
+        }
+
+        #va-about .va-about-photo img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 35%;
+        }
+
+        #va-about .va-about-photo img[hidden] {
+            display: none;
+        }
+
+        #va-about .va-photo-placeholder {
+            display: none;
+            height: 100%;
+            align-items: center;
+            justify-content: center;
+            color: #586674;
+            padding: 20px;
+            text-align: center;
+        }
+
+        #va-about .va-photo-missing .va-photo-placeholder {
+            display: flex;
+        }
+
+        #va-about .va-about-name {
+            font-size: clamp(28px, 3.5vw, 45px) !important;
+            color: #19354E;
+            line-height: 1.2;
+            letter-spacing: 1px;
+            margin: 0 0 8px;
+        }
+
+        #va-about .va-about-role {
+            color: #195A70;
+            font-size: 19px;
+            line-height: 1.5;
+            font-weight: 700;
+            margin: 0 0 20px;
+            padding-bottom: 18px;
+            border-bottom: 2px solid #D6DFE3;
+        }
+
+        #va-about .va-about-bio p,
+        #va-about .va-about-card p,
+        #va-about .va-about-mission p {
+            color: #374650;
+            font-size: 18px;
+            line-height: 1.65;
+            text-align: left;
+            margin: 0 0 16px;
+        }
+
+        /* Background and experience cards */
+
+        #va-about .va-about-heading {
+            color: #19354E;
+            font-size: clamp(25px, 3vw, 39px) !important;
+            line-height: 1.3;
+            letter-spacing: 1px;
+            text-align: center;
+            margin: 0 0 25px;
+        }
+
+        #va-about .va-about-background {
+            margin-top: 55px;
+        }
+
+        #va-about .va-about-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        #va-about .va-about-card,
+        #va-about .va-about-mission {
+            background: #FFFFFF;
+            border: 1px solid #D6DFE3;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 3px 10px rgba(25, 53, 78, 0.06);
+            min-width: 0;
+        }
+
+        #va-about .va-about-card h3 {
+            color: #19354E;
+            font-size: 20px !important;
+            line-height: 1.4;
+            letter-spacing: 0.5px;
+            margin: 0 0 14px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #DCE6E9;
+        }
+
+        #va-about .va-about-card p {
+            font-size: 17px;
+            margin: 0;
+        }
+
+        /* Business mission */
+
+        #va-about .va-about-mission {
+            margin-top: 35px;
+        }
+
+        #va-about .va-about-mission p {
+            max-width: 900px;
+            text-align: center;
+            margin: 0 auto;
+        }
+
+        /* Appointment button */
+
+        #va-about .va-about-cta {
+            text-align: center;
+            margin-top: 35px;
+        }
+
+        #va-about .va-about-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #195A70;
+            color: #FFFFFF !important;
+            border: none;
+            border-radius: 6px;
+            text-decoration: none;
+            width: 450px;
+            max-width: 100%;
+            min-height: 75px;
+            padding: 18px 22px;
+            font-size: 22px;
+            font-weight: 700;
+            line-height: 1.4;
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        #va-about .va-about-button:hover {
+            background: #19354E;
+        }
+
+        #va-about .va-about-button:focus-visible {
+            outline: 3px solid #19354E;
+            outline-offset: 3px;
+        }
+
+        #va-about .va-about-note {
+            color: #586674;
+            text-align: center;
+            font-size: 15px;
+            line-height: 1.5;
+            margin: 14px auto 0;
+            max-width: 500px;
+        }
+
+        /* Tablet and smaller screens */
+
+        @media (max-width: 850px) {
+
+            #va-about .va-about-profile {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            #va-about .va-about-photo {
+                max-width: 340px;
+            }
+
+            #va-about .va-about-name,
+            #va-about .va-about-role {
+                text-align: center;
+            }
+
+            #va-about .va-about-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+        }
+
+        /* Phone portrait mode */
+
+        @media (max-width: 600px) {
+
+            #main #va-about {
+                padding: 30px 16px;
+            }
+
+            #va-about .va-about-title {
+                font-size: 30px !important;
+                letter-spacing: 1px;
+            }
+
+            #va-about .va-about-subtitle {
+                font-size: 16px;
+                margin-bottom: 25px;
+            }
+
+            #va-about .va-about-photo {
+                max-width: 290px;
+            }
+
+            #va-about .va-about-bio p,
+            #va-about .va-about-card p,
+            #va-about .va-about-mission p {
+                font-size: 16px;
+            }
+
+            #va-about .va-about-background {
+                margin-top: 32px;
+            }
+
+            #va-about .va-about-card,
+            #va-about .va-about-mission {
+                padding: 20px;
+            }
+
+            #va-about .va-about-button {
+                font-size: 18px;
+                min-height: 60px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body class="is-preload">
+
+    <div id="wrapper" class="fade-in">
+
+        <!-- Header -->
+
+        <header id="header">
+
+            <a href="index.html" class="logo">
+                Automotive Repair
+            </a>
+
+        </header>
+
+        <!-- Navigation -->
+
+        <nav id="nav" aria-label="Main navigation">
+
+            <ul class="links">
+
+                <li>
+                    <a href="index.html">
+                        Home
+                    </a>
+                </li>
+
+                <li>
+                    <a href="generic.html">
+                        Services
+                    </a>
+                </li>
+
+                <li class="active">
+                    <a href="elements.html" aria-current="page">
+                        About Me
+                    </a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+        <!-- Main About Me Page -->
+
+        <main id="main" class="va-about-main">
+
+            <section id="va-about"
+                     aria-labelledby="va-about-title">
+
+                <div class="va-about-inner">
+
+                    <h1 id="va-about-title"
+                        class="va-about-title">
+                        Meet Your Mechanic
+                    </h1>
+
+                    <p class="va-about-subtitle">
+                        The person behind Vessels Automotive
+                    </p>
+
+                    <div class="va-about-profile">
+
+                        <!-- Owner picture -->
+
+                        <figure class="va-about-photo">
+
+                            <img src="images/logan-vessels.jpg"
+                                 alt="Logan Vessels, owner of Vessels Automotive"
+                                 onerror="this.hidden=true;this.parentElement.classList.add('va-photo-missing');">
+
+                            <div class="va-photo-placeholder">
+                                Owner photo coming soon
+                            </div>
+
+                        </figure>
+
+                        <!-- Owner biography -->
+
+                        <div class="va-about-bio">
+
+                            <h2 class="va-about-name">
+                                Logan Vessels
+                            </h2>
+
+                            <div class="va-about-role">
+                                Owner &amp; Mobile Automotive Technician
+                            </div>
+
+                            <p>
+                                I founded Vessels Automotive to
+                                provide customers with honest,
+                                dependable automotive repair
+                                without the inconvenience of a
+                                traditional repair shop.
+                            </p>
+
+                            <p>
+                                With a background in automotive
+                                diagnostics, mechanical repair
+                                and technical service, I take
+                                pride in quality workmanship
+                                and clear, straightforward
+                                communication.
+                            </p>
+
+                            <p>
+                                My goal is simple: to treat
+                                every customer's vehicle with
+                                the same care and attention
+                                I would give my own.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Professional Background -->
+
+                    <section class="va-about-background"
+                             aria-labelledby="va-background-title">
+
+                        <h2 id="va-background-title"
+                            class="va-about-heading">
+                            My Background
+                        </h2>
+
+                        <div class="va-about-grid">
+
+                            <article class="va-about-card">
+
+                                <h3>Automotive Experience</h3>
+
+                                <p>
+                                    Professional dealership
+                                    experience in vehicle
+                                    diagnostics, maintenance
+                                    and repair, along with
+                                    hands-on mechanical and
+                                    technical service experience.
+                                </p>
+
+                            </article>
+
+                            <article class="va-about-card">
+
+                                <h3>Military Service</h3>
+
+                                <p>
+                                    My experience in the
+                                    Minnesota Army National
+                                    Guard has taught me the
+                                    value of discipline,
+                                    accountability and
+                                    leadership.
+                                </p>
+
+                            </article>
+
+                            <article class="va-about-card">
+
+                                <h3>Technical Education</h3>
+
+                                <p>
+                                    Mechanical and industrial
+                                    engineering coursework,
+                                    with ongoing studies in
+                                    manufacturing management.
+                                </p>
+
+                            </article>
+
+                        </div>
+
+                    </section>
+
+                    <!-- Business Mission -->
+
+                    <section class="va-about-mission"
+                             aria-labelledby="va-mission-title">
+
+                        <h2 id="va-mission-title"
+                            class="va-about-heading">
+                            Why I Started Vessels Automotive
+                        </h2>
+
+                        <p>
+                            I believe automotive repair should
+                            be convenient, transparent and
+                            fairly priced. By bringing
+                            professional service directly
+                            to customers, I aim to make
+                            maintaining and repairing your
+                            vehicle a simpler experience.
+                        </p>
+
+                    </section>
+
+                    <!-- Appointment Request -->
+
+                    <div class="va-about-cta">
+
+                        <a href="appointment.html"
+                           class="va-about-button">
+                            Request a Mobile Appointment
+                        </a>
+
+                        <p class="va-about-note">
+                            Complete our service request form,
+                            and I'll contact you to confirm
+                            your appointment.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+        <!-- Contact Footer -->
+
+        <footer id="footer">
+
+            <section class="split contact">
+
+                <section>
+
+                    <h3>Messenger</h3>
+
+                    <p>
+                        <a href="https://m.me/vesselsautomotiveLLC"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Message Vessels Automotive
+                        </a>
+                    </p>
+
+                </section>
+
+                <section>
+
+                    <h3>Email</h3>
+
+                    <p>
+                        <a href="mailto:logan@vesselsautomotive.com">
+                            logan@vesselsautomotive.com
+                        </a>
+                    </p>
+
+                </section>
+
+            </section>
+
+        </footer>
+
+    </div>
+
+    <!-- Existing Website Scripts -->
+
+    <script src="assets/js/jquery.min.js"></script>
+    <script src="assets/js/jquery.scrollex.min.js"></script>
+    <script src="assets/js/jquery.scrolly.min.js"></script>
+    <script src="assets/js/browser.min.js"></script>
+    <script src="assets/js/breakpoints.min.js"></script>
+    <script src="assets/js/util.js"></script>
+    <script src="assets/js/main.js"></script>
+
+</body>
+
+</html>
+
