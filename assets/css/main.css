@@ -5986,3 +5986,143 @@ p:empty{ display:none; }
     padding: 0;
     box-sizing: border-box;
 }
+/* Expanded Automotive Services Layout */
+
+section.section-white.va-repairs-background {
+    background-color: #EDF2F3 !important;
+    padding: clamp(18px, 3vw, 50px) !important;
+}
+
+.va-repairs-background > .section-inner {
+    background: transparent !important;
+    width: 100% !important;
+    max-width: 1500px !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+}
+
+#va-repairs {
+    background: transparent !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 auto;
+    padding: 0 !important;
+    border-radius: 0;
+}
+
+#va-repairs .va-repairs-layout {
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    gap: 30px;
+    align-items: start;
+}
+
+/* Main Automotive Services heading */
+
+#va-repairs .va-repairs-title {
+    font-size: clamp(28px, 4vw, 54px) !important;
+    font-weight: 800;
+    text-align: center;
+    letter-spacing: 2px;
+    margin: 0 0 30px;
+    line-height: 1.2;
+}
+
+/* Service cards */
+
+#va-repairs .va-repair-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+#va-repairs .va-repair-card {
+    padding: 25px;
+    border-radius: 10px;
+    min-height: 0;
+}
+
+/* Remove the service emojis */
+
+#va-repairs .va-service-icon {
+    display: none !important;
+}
+
+/* Larger service category headings */
+
+#va-repairs .va-repair-card h3 {
+    font-size: 21px !important;
+    font-weight: 800;
+    line-height: 1.4;
+    margin: 0 0 14px;
+    padding-bottom: 12px;
+}
+
+/* Larger repair list text */
+
+#va-repairs .va-repair-card li {
+    font-size: 18px;
+    line-height: 1.5;
+    padding: 7px 0;
+}
+
+/* What to Expect section */
+
+#va-repairs .va-expect-card {
+    padding: 30px;
+}
+
+#va-repairs .va-expect-card h3 {
+    font-size: 25px !important;
+}
+
+#va-repairs .va-expect-item strong {
+    font-size: 18px;
+}
+
+#va-repairs .va-expect-item p {
+    font-size: 17px;
+    text-align: left;
+}
+
+/* Tablet layout */
+
+@media (max-width: 950px) {
+    #va-repairs .va-repairs-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 25px;
+    }
+}
+
+/* Mobile portrait layout */
+
+@media (max-width: 600px) {
+
+    section.section-white.va-repairs-background {
+        padding: 15px !important;
+    }
+
+    #va-repairs .va-repairs-title {
+        font-size: 28px !important;
+        letter-spacing: 1px;
+    }
+
+    #va-repairs .va-repair-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    #va-repairs .va-repair-card {
+        padding: 18px;
+    }
+
+    #va-repairs .va-repair-card h3 {
+        font-size: 20px !important;
+    }
+
+    #va-repairs .va-repair-card li {
+        font-size: 17px;
+    }
+
+    #va-repairs .va-expect-card {
+        padding: 20px;
+    }
+}
