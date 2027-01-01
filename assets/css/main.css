@@ -6305,3 +6305,162 @@ main,
     }
 
 }
+/* Homepage Automotive Services Overview */
+
+#va-service-overview {
+    background-color: #EDF2F3 !important;
+    width: 100%;
+    padding: clamp(30px, 5vw, 75px)
+             clamp(15px, 4vw, 60px) !important;
+    box-sizing: border-box;
+    min-height: 0 !important;
+}
+
+#va-service-overview .va-overview-inner {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Main heading */
+
+#va-service-overview .va-overview-title {
+    font-size: clamp(28px, 4vw, 58px) !important;
+    font-weight: 800;
+    letter-spacing: 3px;
+    line-height: 1.25;
+    text-transform: uppercase;
+    text-align: center;
+    color: #19354E;
+    margin: 0 0 20px;
+}
+
+/* Introduction */
+
+#va-service-overview .va-overview-intro {
+    font-size: 19px;
+    line-height: 1.6;
+    text-align: center;
+    color: #586674;
+    max-width: 900px;
+    margin: 0 auto 35px;
+}
+
+/* Service card layout */
+
+#va-service-overview .va-overview-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+#va-service-overview .va-overview-card {
+    background: #FFFFFF;
+    border: 1px solid #D6DFE3;
+    border-radius: 12px;
+    padding: 25px 20px;
+    min-height: 100px;
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    color: #19354E;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.4;
+
+    box-shadow: 0 3px 10px rgba(25, 53, 78, 0.06);
+}
+
+/* Services page button */
+
+#va-service-overview .va-overview-cta {
+    text-align: center;
+    margin-top: 35px;
+}
+
+#va-service-overview .va-overview-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #195A70;
+    color: #FFFFFF !important;
+    border: none;
+    border-radius: 6px;
+
+    width: 450px;
+    max-width: 100%;
+    min-height: 70px;
+    padding: 18px 25px;
+    box-sizing: border-box;
+
+    font-size: 21px;
+    font-weight: 700;
+    text-decoration: none;
+    text-align: center;
+    line-height: 1.4;
+
+    transition: background-color 0.2s ease;
+}
+
+#va-service-overview .va-overview-button:hover {
+    background-color: #19354E;
+}
+
+#va-service-overview .va-overview-note {
+    font-size: 15px;
+    color: #586674;
+    text-align: center;
+    margin: 15px auto 0;
+    max-width: 500px;
+}
+
+/* Tablet and smaller desktop */
+
+@media (max-width: 1000px) {
+
+    #va-service-overview .va-overview-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+/* Mobile portrait mode */
+
+@media (max-width: 600px) {
+
+    #va-service-overview {
+        padding: 30px 15px !important;
+    }
+
+    #va-service-overview .va-overview-title {
+        font-size: 28px !important;
+        letter-spacing: 1px;
+    }
+
+    #va-service-overview .va-overview-intro {
+        font-size: 16px;
+        margin-bottom: 25px;
+    }
+
+    #va-service-overview .va-overview-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    #va-service-overview .va-overview-card {
+        min-height: 75px;
+        padding: 18px;
+        font-size: 18px;
+    }
+
+    #va-service-overview .va-overview-button {
+        font-size: 18px;
+        min-height: 60px;
+    }
+
+}
